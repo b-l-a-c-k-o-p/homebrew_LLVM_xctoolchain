@@ -1,0 +1,24 @@
+// The identifier for your custom LLVM toolchain version of clang
+// I think this is the most important setting, not sure if other flags needed
+
+TOOLCHAINS = org.llvm.21.1.8
+
+// Necessary to direct Xcode to use the toolchain with the identifier
+
+GCC_VERSION = org.llvm.21.1.8
+
+// Necessary to ensure build succeeds
+COMPILER_INDEX_STORE_ENABLE = NO
+CLANG_ENABLE_MODULES = NO
+
+OTHER_CFLAGS = -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk
+
+// Unnecessary:
+// Force the C compiler to use the toolchain's clang
+// CC = $(TOOLCHAIN_DIR)/usr/bin/clang
+// Force the C++ compiler to use the toolchain's clang++
+// CXX = $(TOOLCHAIN_DIR)/usr/bin/clang++
+
+// Optional: If you want to ensure the specific Clang header 
+// search paths are prioritized
+HEADER_SEARCH_PATHS = $(inherited) $(TOOLCHAIN_DIR)/usr/include
